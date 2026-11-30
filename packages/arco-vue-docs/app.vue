@@ -41,17 +41,7 @@
 </template>
 
 <script lang="ts">
-import {
-  defineComponent,
-  provide,
-  reactive,
-  ref,
-  watch,
-  onMounted,
-  onBeforeUnmount,
-} from 'vue';
-import { useRoute } from 'vue-router';
-import { PageDurationTracker, teaLog } from '@arco-materials/site-utils';
+import { defineComponent, provide, reactive, ref } from 'vue';
 import { collapseInjectionKey } from './context';
 import AsideNav from './components/aside-nav/index.vue';
 import { getLocalStorage, setLocalStorage } from './utils/local-storage';
@@ -74,7 +64,7 @@ export default defineComponent({
     const showNav = ref(true);
     const showAnchor = ref(true);
     const showGlobalNotice = ref(
-      getLocalStorage('arco-global-notice') !== '23-hide'
+      getLocalStorage('arco-global-notice') !== '23-hide',
     );
 
     const handleCloseGlobalNotice = () => {
@@ -97,35 +87,13 @@ export default defineComponent({
         showAnchor,
         toggleNav,
         toggleAnchor,
-      })
+      }),
     );
 
     // provide('toggleTheme', toggleTheme);
     // provide('lang', lang);
     // locale.value = lang.value;
     // provide('changeLanguage', changeLanguage);
-
-    const route = useRoute();
-    let tracker: PageDurationTracker;
-    let originPath = route.path;
-
-    onMounted(() => {
-      tracker = new PageDurationTracker((params) => {
-        teaLog('page_view', { ...params, url_path: originPath });
-      });
-    });
-
-    onBeforeUnmount(() => {
-      tracker = null;
-    });
-
-    watch(
-      () => route.path,
-      (path, prePath) => {
-        originPath = prePath;
-        tracker.handleReport();
-      }
-    );
 
     return {
       showNav,

@@ -27,7 +27,7 @@ const ArcoVueResolver = () => {
         ...result,
         from: result.from.replace(
           '@arco-design/web-vue',
-          '@ekworp/arco-design-vue'
+          '@ekworp/arco-design-vue',
         ),
       };
     },

@@ -2,6 +2,17 @@
 changelog: true
 ```
 
+## 2.59.5 - 2026-11-30
+
+### Changed
+
+- Updated Vite, Vitest, Storybook, Vue I18n, Vue Router, Babel, Rollup, and related tooling dependencies.
+- Updated `compute-scroll-into-view` to 3.2.2 and `scroll-into-view-if-needed` to 3.2.1.
+
+### Removed
+
+- Removed the documentation site's direct dependency on `@arco-materials/site-utils` and its page-duration tracking integration.
+
 ## 2.59.4 - 2026-11-12
 
 ### Fixed

@@ -2,6 +2,19 @@
 changelog: true
 ```
 
+## 2.59.5
+
+`2026-11-30`
+
+### 💎 功能优化
+
+- 升级 Vite、Vitest、Storybook、Vue I18n、Vue Router、Babel、Rollup 及相关工具链依赖。
+- 将 `compute-scroll-into-view` 升级至 3.2.2，将 `scroll-into-view-if-needed` 升级至 3.2.1。
+
+### 🗑️ 移除
+
+- 移除文档站对 `@arco-materials/site-utils` 的直接依赖及页面停留时长统计逻辑。
+
 ## 2.59.4
 
 `2026-11-12`
